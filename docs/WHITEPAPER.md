@@ -10,6 +10,8 @@
 | **License** | **GNU AGPLv3** + Dual Commercial License ([LICENSE](../LICENSE) · [COMMERCIAL-LICENSE.md](../COMMERCIAL-LICENSE.md)) |
 | **Regulatory Context** | Regulation (EU) 2024/1781 (ESPR), CEN/CENELEC/ETSI DPP Data Carrier Framework, GS1 Digital Link |
 
+![Beyond the New Sticker — Multi-Carrier DPP Resolution](./images/hero-5-sensors.jpg)
+
 ---
 
 ## Executive Summary
@@ -78,6 +80,9 @@ Instead, `whattio/AI-vision-app` establishes an **open, non-proprietary resoluti
 ```
 
 ### 1.2 The Four Carrier Failure Modes Solved
+
+![When the Paper Sticker Fades or Peels Off Over a 15-Year Lifecycle](./images/worn-sticker-problem.jpg)
+*Over a 5–20 year product lifecycle, adhesive stickers scratch, fade, and peel — while laser-etched serials, retail barcodes, and physical geometry remain intact.*
 
 | Real-World Scenario | Traditional QR-Only DPP | `whattio/AI-vision-app` Multi-Carrier Resolution |
 | :--- | :--- | :--- |
@@ -150,6 +155,10 @@ Implemented in [`src/views/CaptureWizardView.tsx`](../src/views/CaptureWizardVie
 - **Purpose:** Decodes `CODE_128` fulfillment labels (Amazon ASIN `B0...` and FNSKU `X00...`) affixed during e-commerce distribution, bridging warehouse logistics identifiers straight into circularity and post-sale repair passports.
 
 ### Multi-Sensor Certainty Fusion Scoring
+
+| Zero-Label Multimodal Visual AI | Industrial Laser-Etched Serial OCR |
+| :---: | :---: |
+| ![Visual AI Zero-Label Scanning](./images/visual-ai-scan.jpg) | ![Macro Industrial OCR](./images/macro-ocr.jpg) |
 
 To give operators immediate visual feedback before committing a resolution, `CaptureWizardView.tsx` computes real-time **Model Certainty** and **Unit Certainty** scores:
 
@@ -264,6 +273,8 @@ When multiple sensors are populated in a single capture session (`CaptureWizardV
 ---
 
 ## 5. The 4-Pillar Federated Data Lake Architecture
+
+![4-Pillar Open Federated Carrier Data Lake](./images/open-datalake.jpg)
 
 To prevent vendor lock-in across individual consumers, open-source communities, and multi-million-unit industrial enterprises, carrier resolution operates across **four progressive tiers** (see also [`docs/OPEN_SOURCE_DATALAKE_STRATEGY.md`](./OPEN_SOURCE_DATALAKE_STRATEGY.md)):
 

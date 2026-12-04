@@ -9,6 +9,8 @@
 [![Read the White Paper](https://img.shields.io/badge/White_Paper-Read_Full_Architecture-00b8d4.svg)](./docs/WHITEPAPER.md)
 [![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-whattio.app-7c4dff.svg)](https://whattio.app)
 
+![AI Vision Open App — 5 Physical Carriers, One Authoritative Digital Product Passport](./docs/images/hero-5-sensors.jpg)
+
 > [!IMPORTANT]
 > **Full Source-Code Reference Release (Developer & Self-Hoster Setup Required):**  
 > This repository publishes the complete open-source codebase rather than a pre-configured consumer binary. To run the full AI Vision & learning pipeline yourself, you will:
@@ -74,6 +76,15 @@ Just as importantly, both the **EU Ecodesign for Sustainable Products Regulation
 | **3. Multimodal AI Vision** | Zero-label bare product photography (shape, silhouette, surface features, printed ArtNo) | BYOK AI | **Catalog-RAG** prompt injection (`GET /api/catalog`) + `pg_trgm` fuzzy Data Lake matching + human confirmation |
 | **4. 1D Retail Barcodes (GTIN)** | Pre-existing `EAN-13`, `EAN-8`, `UPC-A`, `UPC-E` retail packaging barcodes | ✅ 100% | Local 1D scan → exact Data Lake resolution (+ public UPC metadata fallback) |
 | **5. Warehouse Logistics (ASIN)** | Amazon `ASIN` / `FNSKU` (`CODE_128`) fulfillment labels | ✅ 100% | Local Code 128 scan → exact Data Lake resolution |
+
+| Zero-Label Visual AI (Catalog-RAG) | Laser-Etched Serial & PCB MAC OCR |
+| :---: | :---: |
+| ![Multimodal Visual AI 3D Shape Recognition](./docs/images/visual-ai-scan.jpg) | ![Macro Industrial Serial & PCB MAC OCR](./docs/images/macro-ocr.jpg) |
+| *When every sticker is gone, photograph the bare product to match against Data Lake models.* | *Read permanent laser-etched chassis serials & PCB MACs to resolve Unit-Level DPP twins.* |
+
+### Open Federated Data Lake (Zero Vendor Lock-In)
+
+![Open Federated Carrier-to-DPP Data Lake Architecture](./docs/images/open-datalake.jpg)
 
 ---
 
