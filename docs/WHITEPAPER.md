@@ -265,7 +265,7 @@ When multiple sensors are populated in a single capture session (`CaptureWizardV
 
 ## 5. The 4-Pillar Federated Data Lake Architecture
 
-To guarantee zero vendor lock-in across individual consumers, open-source communities, and multi-million-unit industrial enterprises, carrier resolution operates across **four progressive tiers** (see also [`docs/OPEN_SOURCE_DATALAKE_STRATEGY.md`](./OPEN_SOURCE_DATALAKE_STRATEGY.md)):
+To prevent vendor lock-in across individual consumers, open-source communities, and multi-million-unit industrial enterprises, carrier resolution operates across **four progressive tiers** (see also [`docs/OPEN_SOURCE_DATALAKE_STRATEGY.md`](./OPEN_SOURCE_DATALAKE_STRATEGY.md)):
 
 | Pillar | Storage Layer | Infrastructure Needed | Ideal Use Case |
 | :--- | :--- | :--- | :--- |
