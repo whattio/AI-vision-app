@@ -34,7 +34,7 @@ export default function SplashView() {
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/70 border border-[#00f0ff]/40 shadow-[0_0_15px_rgba(0,240,255,0.2)] backdrop-blur-md">
             <span className="w-2.5 h-2.5 rounded-full bg-[#00ff9d] animate-ping"></span>
             <span className="font-orbitron text-[11px] text-[#00f0ff] font-bold tracking-widest uppercase">
-              my.product-passports.eu
+              whattio.app
             </span>
           </div>
 

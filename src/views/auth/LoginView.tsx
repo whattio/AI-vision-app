@@ -63,7 +63,7 @@ export default function LoginView() {
           <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-[#00f0ff]/30 backdrop-blur-md mb-3">
             <span className="w-2 h-2 rounded-full bg-[#00ff9d] animate-pulse"></span>
             <span className="font-orbitron text-[10px] text-[#00f0ff] tracking-widest uppercase">
-              my.product-passports.eu
+              whattio.app
             </span>
           </div>
           <h1 className="font-orbitron text-2xl font-black tracking-[0.2em] bg-gradient-to-r from-[#00f0ff] via-[#d946ef] to-[#00ff9d] bg-clip-text text-transparent uppercase text-center">

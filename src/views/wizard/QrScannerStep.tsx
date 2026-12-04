@@ -617,7 +617,7 @@ export default function QrScannerStep({ onSkip, onSuccess, mode = 'QR' }: QrScan
             <div className="text-left">
                <h3 className="font-orbitron text-red-400 font-bold uppercase tracking-wider text-xs">Camera Access Blocked</h3>
                <p className="font-rajdhani text-xs text-gray-300 mt-1 leading-tight">
-                 Your browser blocked camera permission for <span className="text-cyan-300 font-semibold">my.product-passports.eu</span>.
+                 Your browser blocked camera permission for <span className="text-cyan-300 font-semibold">{window.location.hostname || 'this app'}</span>.
                </p>
             </div>
           </div>

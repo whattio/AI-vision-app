@@ -64,7 +64,7 @@ const Header = () => {
             </span>
           </div>
           <span className="font-rajdhani text-[9px] text-[#00f0ff] tracking-widest font-bold flex items-center gap-1">
-            <Sparkles className="w-2.5 h-2.5 text-[#00ff9d]" /> my.product-passports.eu
+            <Sparkles className="w-2.5 h-2.5 text-[#00ff9d]" /> whattio.app
           </span>
         </div>
       </div>

@@ -468,7 +468,7 @@ export async function executeVisionTool(name, args = {}) {
       const response = await fetch(fetchUrl, {
         headers: {
           'Accept': 'application/json, text/plain, */*',
-          'User-Agent': 'DPP-Vision-MCP/1.1.0 (+https://my.product-passports.eu)'
+          'User-Agent': 'DPP-Vision-MCP/1.1.0 (+https://github.com/whattio/AI-vision-app)'
         },
         signal: AbortSignal.timeout(8000)
       });

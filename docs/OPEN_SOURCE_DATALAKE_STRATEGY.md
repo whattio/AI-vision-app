@@ -2,10 +2,10 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](../LICENSE)
 [![Commercial License](https://img.shields.io/badge/Commercial_License-Available-gold.svg)](../COMMERCIAL-LICENSE.md)
-[![Sovereign Open Source](https://img.shields.io/badge/Architecture-Zero_Vendor_Lock--in-blue.svg)](https://my.product-passports.eu)
+[![Sovereign Open Source](https://img.shields.io/badge/Architecture-Zero_Vendor_Lock--in-blue.svg)](https://whattio.app)
 
 Author: **Asgaard Technology / [whatt.io](https://whatt.io)** (created by Stefan Larsson)  
-Platform: **`my.product-passports.eu`** · Repository: **`github.com/whattio/AI-vision-app`**
+Platform: **[whattio.app](https://whattio.app)** · Repository: **`github.com/whattio/AI-vision-app`**
 
 ---
 
@@ -31,7 +31,7 @@ In proprietary software, a vendor puts this lookup behind a paywalled, central c
                                               │
                                               ▼
                         ┌───────────────────────────────────────────┐
-                        │   my.product-passports.eu Sensor Engine   │
+                        │     AI Vision Open App Sensor Engine      │
                         └─────────────────────┬─────────────────────┘
                                               │
                ┌──────────────────────────────┼──────────────────────────────┐
@@ -99,7 +99,7 @@ In proprietary software, a vendor puts this lookup behind a paywalled, central c
 
 ## ⚖️ Summary: Open Source vs. Proprietary Silos
 
-| Feature | Proprietary Cloud | `my.product-passports.eu` Open Source |
+| Feature | Proprietary Cloud | `whattio/AI-vision-app` Open Source |
 |---|---|---|
 | **Data Ownership** | Vendor owns your scans & mappings | User / Enterprise owns their data |
 | **Offline Operation** | Fails without internet connection | 100% functional on local device |

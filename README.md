@@ -7,7 +7,7 @@
 [![Commercial License](https://img.shields.io/badge/Commercial_License-Available-gold.svg)](./COMMERCIAL-LICENSE.md)
 [![MCP Ready](https://img.shields.io/badge/MCP-JSON--RPC_Ready-00c853.svg)](#model-context-protocol-mcp)
 [![Read the White Paper](https://img.shields.io/badge/White_Paper-Read_Full_Architecture-00b8d4.svg)](./docs/WHITEPAPER.md)
-[![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-my.product--passports.eu-7c4dff.svg)](https://my.product-passports.eu)
+[![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-whattio.app-7c4dff.svg)](https://whattio.app)
 
 > [!IMPORTANT]
 > **Full Source-Code Reference Release (Developer & Self-Hoster Setup Required):**  
@@ -16,7 +16,7 @@
 > 2. **Provide your own AI Vision API key** (Google Gemini free key via `.env` or browser BYOK — or wire your own local VLM)
 > 3. **Stand up your own PostgreSQL Data Lake** (`DATABASE_URL` + `npm run init-db` with `pg_trgm` fuzzy matching)
 >
-> *(QR, GS1 Digital Link, 1D barcode scanning, MCP resolution, and the bundled seed catalog still work out-of-the-box with zero external setup for quick evaluation. Want to try it in your browser right now without building? Visit **[my.product-passports.eu](https://my.product-passports.eu)**.)*
+> *(QR, GS1 Digital Link, 1D barcode scanning, MCP resolution, and the bundled seed catalog still work out-of-the-box with zero external setup for quick evaluation. Want to try our free hosted web apps in your browser right now without building? Visit **[whattio.app](https://whattio.app)**.)*
 
 ---
 
@@ -32,6 +32,14 @@ Meanwhile, adhesive DPP QR stickers fade, wash off, tear, or get discarded with 
 2. **Resolve Forever (Even Without a DPP Sticker):** Years later, a consumer, repairer, or recycler can scan *only* the existing EAN barcode, OCR the laser-etched serial, or simply photograph the bare product—and Catalog-RAG multimodal AI + PostgreSQL `pg_trgm` fuzzy matching resolves straight back to the manufacturer's authoritative DPP on **any platform**.
 
 > **Read the full architectural & regulatory thesis:** **[Technical White Paper — *Beyond the New Sticker* (`docs/WHITEPAPER.md`)](./docs/WHITEPAPER.md)**
+
+### Why whatt.io Made This 100% Free & Open Source
+
+At **whatt.io**, we are releasing the AI Vision Open App publicly and completely free of charge to accelerate real-world Digital Product Passport (DPP) adoption across brands, manufacturers, repairers, and recyclers—and to close what we believe is a critical oversight in how the industry currently approaches physical-to-digital product identity.
+
+Relying on a single newly printed tag to maintain the bond between a physical product and its lifecycle data for 10–20 years is fragile. Products deserve **multiple resilient paths** to their passport data. By letting existing retail barcodes (EAN/GTIN), logistics codes (ASIN), industrial QR matrices, laser-etched serials, and visual AI work **alongside—never instead of—official QR codes and NFC tags**, we make onboarding faster for manufacturers and give consumers, repairers, and recyclers far higher confidence that a product's DPP can always be found.
+
+Just as importantly, both the **EU Ecodesign for Sustainable Products Regulation (ESPR, Regulation (EU) 2024/1781)** and the emerging **European harmonized DPP standards (CEN-CLC/JTC 24 — EN 18219 / EN 18220 series)** require that data carriers and product identifiers remain open, interoperable, and accessible **without vendor lock-in**. By placing this multi-carrier resolver and its Data Lake architecture in the public domain under **GNU AGPLv3**, no single platform—including whatt.io—can ever become a proprietary gatekeeper between a physical product and its passport.
 
 ```text
   [ LEARN ONCE: Anchor + Legacy Carriers ]       [ RESOLVE FOREVER: Zero QR Needed ]
@@ -49,7 +57,7 @@ Meanwhile, adhesive DPP QR stickers fade, wash off, tear, or get discarded with 
 
 | Mode | Availability | Best For |
 | :--- | :--- | :--- |
-| **Free Web App (Hosted)** | [my.product-passports.eu](https://my.product-passports.eu) ([whattio.app](https://whattio.app)) | Instant browser tryout on smartphone or desktop with zero installation. |
+| **Free Web App (Hosted)** | [whattio.app](https://whattio.app) | Instant browser tryout on smartphone or desktop with zero installation. |
 | **Free Self-Hosted (Source / Docker)** | Rebuild from source or `docker compose up --build` | Brands, factories, recyclers, air-gapped corporate servers, and edge hardware (`x86_64`, `ARM64`, Ventuno Q) running their own AI key and Data Lake. |
 | **Open Source Code (GitHub)** | This repository (**GNU AGPLv3**) | Auditing, forking, extending, training private Data Lakes, and integrating via native `/api/mcp` tools. |
 

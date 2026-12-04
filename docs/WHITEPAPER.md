@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Author** | Stefan Larsson — Founder & Chief Architect, **whatt.io / Asgaard Technology** |
 | **Reference Implementation** | **`whattio/AI-vision-app`** (*My Product Passports — Sovereign Carrier Lens*, v1.1.0) |
-| **Live Public Reference** | [my.product-passports.eu](https://my.product-passports.eu) · Data Lake: `lake.product-passports.eu` |
+| **Free Hosted Apps** | [whattio.app](https://whattio.app) |
 | **License** | **GNU AGPLv3** + Dual Commercial License ([LICENSE](../LICENSE) · [COMMERCIAL-LICENSE.md](../COMMERCIAL-LICENSE.md)) |
 | **Regulatory Context** | Regulation (EU) 2024/1781 (ESPR), CEN/CENELEC/ETSI DPP Data Carrier Framework, GS1 Digital Link |
 

@@ -4,7 +4,7 @@
 [![Standard](https://img.shields.io/badge/Standard-JSON--RPC%202.0-blue.svg)](https://www.jsonrpc.org)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](../LICENSE)
 [![Commercial License](https://img.shields.io/badge/Commercial_License-Available-gold.svg)](../COMMERCIAL-LICENSE.md)
-[![Endpoint](https://img.shields.io/badge/Live_Conduit-my.product--passports.eu%2Fapi%2Fmcp-cyan.svg)](https://my.product-passports.eu/api/mcp)
+[![Endpoint](https://img.shields.io/badge/MCP_Conduit-%2Fapi%2Fmcp-cyan.svg)](https://whattio.app)
 
 Author: **Asgaard Technology / [whatt.io](https://whatt.io)** (created by Stefan Larsson)  
 License: **GNU AGPLv3 + Dual Commercial License** (see [`LICENSE`](../LICENSE) and [`COMMERCIAL-LICENSE.md`](../COMMERCIAL-LICENSE.md))
@@ -45,7 +45,7 @@ The Vision MCP Server operates in **two concurrent modes**:
 ```
 
 1. **Local Stdio Mode (`mcp/index.js`)**: Direct process communication via standard input/output (`stdio`) using `@modelcontextprotocol/sdk`. Ideal for local IDEs, CLI tools, and containerized agents.
-2. **HTTP Conduit Mode (`POST /api/mcp`)**: Stateless JSON-RPC 2.0 endpoint supporting `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`, accessible locally at `http://localhost:8080/api/mcp` or hosted at `https://my.product-passports.eu/api/mcp`. Enables remote subagents to query the toolsuite without local Node.js dependencies.
+2. **HTTP Conduit Mode (`POST /api/mcp`)**: Stateless JSON-RPC 2.0 endpoint supporting `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`, accessible locally at `http://localhost:8080/api/mcp` or on your own self-hosted domain (see all hosted apps at `https://whattio.app`). Enables remote subagents to query the toolsuite without local Node.js dependencies.
 
 ---
 
@@ -289,7 +289,7 @@ Any external agent or bash script can query the server directly over HTTP:
 
 #### 1. List Available Tools
 ```bash
-curl -X POST https://my.product-passports.eu/api/mcp \
+curl -X POST http://localhost:8080/api/mcp \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -300,7 +300,7 @@ curl -X POST https://my.product-passports.eu/api/mcp \
 
 #### 2. Execute `vision_resolve_carrier`
 ```bash
-curl -X POST https://my.product-passports.eu/api/mcp \
+curl -X POST http://localhost:8080/api/mcp \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
