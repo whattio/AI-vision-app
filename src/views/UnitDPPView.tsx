@@ -42,17 +42,8 @@ export default function UnitDPPView() {
         return;
       }
 
-      let proxyUrl = url;
-      if (url.startsWith('https://whatt.io/')) {
-        proxyUrl = url.replace('https://whatt.io/', '/whatt-proxy/');
-      } else if (url.startsWith('https://explorer.whattio.com/')) {
-        proxyUrl = url.replace('https://explorer.whattio.com/', '/explorer-proxy/');
-      } else if (url.includes('aegis-vault.eu')) {
-        const urlObj = new URL(url);
-        proxyUrl = `/aegis-proxy/${urlObj.hostname}${urlObj.pathname}${urlObj.search}`;
-      }
-
-      const fetchUrl = `${proxyUrl}${proxyUrl.includes('?') ? '&' : '?'}format=JSON`;
+      // Route through the universal SSRF-protected backend proxy so any domain resolves without CORS issues
+      const fetchUrl = `/api/dpp-proxy?url=${encodeURIComponent(url)}`;
       
       try {
         setLoadingImage(true);
@@ -61,10 +52,15 @@ export default function UnitDPPView() {
         const data = await res.json();
         const payload = data.data || data.product || data.item || data;
         
-        // Prioritize internal product ID for the Unit DPP URL
+        // Prioritize internal product ID on the same origin for the Unit DPP URL
         const internalId = payload.id || payload.sku;
         if (internalId && /^\d+$/.test(String(internalId))) {
-          setResolvedUnitUrl(`https://whatt.io/${internalId}/${serialNumber}`);
+          try {
+            const origin = new URL(url).origin;
+            setResolvedUnitUrl(`${origin}/${internalId}/${serialNumber}`);
+          } catch {
+            setResolvedUnitUrl(`https://whatt.io/${internalId}/${serialNumber}`);
+          }
         }
         
         const img = payload.main_image || payload.image || payload.imageUrl || payload.thumbnail || (payload.media && payload.media[0]?.original_url) || (payload.media && payload.media[0]?.url) || data.main_image || data.image || null;

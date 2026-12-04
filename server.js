@@ -158,11 +158,11 @@ app.get('/api/dpp-proxy', async (req, res) => {
     const contentType = response.headers.get('content-type') || '';
     if (contentType.includes('application/json')) {
       const json = await response.json();
-      return res.json(json);
+      return res.status(response.status).json(json);
     } else {
       const text = await response.text();
       try {
-        return res.json(JSON.parse(text));
+        return res.status(response.status).json(JSON.parse(text));
       } catch {
         return res.status(response.status).send(text);
       }

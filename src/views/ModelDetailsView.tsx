@@ -59,21 +59,10 @@ export default function ModelDetailsView() {
         return;
       }
 
-      // Apply CORS proxies for cross-origin URLs
-      let proxyUrl = scannedUrl;
-      if (scannedUrl.startsWith('https://whatt.io/')) {
-        proxyUrl = scannedUrl.replace('https://whatt.io/', '/whatt-proxy/');
-      } else if (scannedUrl.startsWith('https://id.whatt.io/')) {
-        proxyUrl = scannedUrl.replace('https://id.whatt.io/', '/id-proxy/');
-      } else if (scannedUrl.startsWith('https://explorer.whattio.com/')) {
-        proxyUrl = scannedUrl.replace('https://explorer.whattio.com/', '/explorer-proxy/');
-      } else if (scannedUrl.includes('aegis-vault.eu')) {
-        const urlObj = new URL(scannedUrl);
-        proxyUrl = `/aegis-proxy/${urlObj.hostname}${urlObj.pathname}${urlObj.search}`;
-      }
-
-      // Append format=JSON as requested by the new Edge Middleware architecture
-      const fetchUrl = `${proxyUrl}${proxyUrl.includes('?') ? '&' : '?'}format=JSON`;
+      // Route ALL external HTTP(S) DPP URLs through the universal SSRF-protected backend proxy
+      // so any manufacturer domain (whatt.io, dev.whatt.io, id.whatt.io, third-party brands)
+      // resolves cleanly without browser CORS blocks or hardcoded domain lock-in.
+      const fetchUrl = `/api/dpp-proxy?url=${encodeURIComponent(scannedUrl)}`;
       
       try {
         setLoading(true);
@@ -92,14 +81,14 @@ export default function ModelDetailsView() {
         // Unwrap standard API wrappers if they exist (e.g. { data: { ... } } or { product: { ... } })
         const payload = data.data || data.product || data.item || data;
         
-        const realName = payload.name || payload.title || payload.productName || data.name || data.title || "Unknown Model";
-        const realBrand = payload.company || payload.brand || payload.manufacturer || payload.team?.name || data.company || data.team?.name || "whatt.io";
+        const realName = String(payload.name || payload.title || payload.productName || data.name || data.title || "Unknown Model").trim();
+        const realBrand = String(payload.company || payload.brand || payload.manufacturer || payload.team?.name || data.company || data.team?.name || new URL(scannedUrl).hostname).trim();
         
-        // Ensure we handle whatt.io's API structure flexibly
+        // Ensure we handle whatt.io and third-party DPP API structures flexibly
         setModelData({
           name: realName,
           company: realBrand,
-          sku: payload.sku || payload.productNumber || payload.id || payload.uid || data.id || "N/A",
+          sku: payload.sku || payload.product_number || payload.productNumber || payload.gtin_number || payload.id || payload.uid || data.id || "N/A",
           description: payload.description || payload.summary || data.description || "No description provided.",
           image: payload.main_image || payload.image || payload.imageUrl || payload.thumbnail || (payload.media && payload.media[0]?.original_url) || (payload.media && payload.media[0]?.url) || data.main_image || data.image || null,
           raw: data
@@ -243,7 +232,7 @@ export default function ModelDetailsView() {
                  </div>
                  <div>
                     <h4 className="font-orbitron text-amber-500 text-[10px] tracking-widest uppercase">Shadow DPP (Public Data)</h4>
-                    <p className="font-rajdhani text-xs text-amber-500/80 leading-tight mt-1">This product is not yet registered in the whatt.io network. Displaying generic public registry data.</p>
+                    <p className="font-rajdhani text-xs text-amber-500/80 leading-tight mt-1">This carrier is not yet linked to a live Digital Product Passport in the Data Lake. Displaying fallback public metadata.</p>
                  </div>
               </div>
             )}
