@@ -1,0 +1,38 @@
+[
+  {
+    "raw_identifier": "0886111306385",
+    "identifier_type": "GTIN",
+    "target_dpp_url": "https://whatt.io/p/reolink-rlc-810a-4k-8mp-poe-se-2802",
+    "product_name": "Reolink RLC-810A 4K PoE Camera",
+    "brand": "Reolink",
+    "confidence_score": 1.0,
+    "source": "COMMUNITY_OPEN_CATALOG"
+  },
+  {
+    "raw_identifier": "X0029D2DA9",
+    "identifier_type": "ASIN",
+    "target_dpp_url": "https://whatt.io/p/reolink-rlc-810a-4k-8mp-poe-se-2802",
+    "product_name": "Reolink RLC-810A 4K PoE Camera",
+    "brand": "Reolink",
+    "confidence_score": 1.0,
+    "source": "COMMUNITY_OPEN_CATALOG"
+  },
+  {
+    "raw_identifier": "9527000100012",
+    "identifier_type": "SERIAL",
+    "target_dpp_url": "https://whatt.io/p/reolink-rlc-810a-4k-8mp-poe-se-2802",
+    "product_name": "Reolink RLC-810A (Laser Etched Chassis)",
+    "brand": "Reolink",
+    "confidence_score": 0.95,
+    "source": "COMMUNITY_OPEN_CATALOG"
+  },
+  {
+    "raw_identifier": "EC:71:DB:44:A1:02",
+    "identifier_type": "MAC",
+    "target_dpp_url": "https://whatt.io/p/reolink-rlc-810a-4k-8mp-poe-se-2802",
+    "product_name": "Reolink RLC-810A (PCB Ethernet Interface)",
+    "brand": "Reolink",
+    "confidence_score": 0.95,
+    "source": "COMMUNITY_OPEN_CATALOG"
+  }
+]

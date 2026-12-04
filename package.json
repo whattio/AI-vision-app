@@ -1,0 +1,61 @@
+{
+  "name": "whattio-ai-vision",
+  "version": "1.1.0",
+  "description": "Open-source AI vision and 5-sensor suite bridging physical carriers (engravings, serials, QR, barcode, MAC, GTIN, ASIN) to Digital Product Passports (DPP) with native MCP support.",
+  "license": "AGPL-3.0-only",
+  "author": "Asgaard Technology / whatt.io (created by Stefan Larsson)",
+  "homepage": "https://github.com/whattio/AI-vision-app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/whattio/AI-vision-app.git"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite",
+    "backend": "node server.js",
+    "init-db": "node init-db.js",
+    "mcp": "node mcp/index.js",
+    "build": "tsc -b && vite build",
+    "deploy": "bash deploy.sh",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@google/genai": "^1.47.0",
+    "@modelcontextprotocol/sdk": "^1.31.0",
+    "@neondatabase/serverless": "^1.1.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "html5-qrcode": "^2.3.8",
+    "http-proxy-middleware": "^3.0.5",
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-qr-code": "^2.0.18",
+    "react-router-dom": "^7.13.2",
+    "react-webcam": "^7.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.57.0",
+    "vite": "^8.0.1"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.asgaard.whattio.me/app-manifest/v1.0.json",
+  "id": "io.whatt.ai-vision",
+  "name": "AI Vision Open App (My Product Passports)",
+  "version": "1.1.0",
+  "category": "pcm-edge-ai",
+  "distribution": {
+    "tiers": ["hosted", "self_hosted", "open_source"],
+    "license": "AGPL-3.0-only",
+    "commercialLicenseAvailable": true,
+    "repository": "https://github.com/whattio/AI-vision-app",
+    "hostedUrl": "https://my.product-passports.eu"
+  },
+  "provenance": {
+    "origin": "original",
+    "upstream": null,
+    "requiredNoticeFiles": ["LICENSE", "COMMERCIAL-LICENSE.md", "NOTICE"]
+  },
+  "runtime": {
+    "type": "docker_container",
+    "image": "ghcr.io/whattio/ai-vision-app:1.1.0",
+    "ui": {
+      "port": 8080,
+      "path": "/",
+      "embedMode": "iframe-sandbox"
+    },
+    "supportedHardware": ["x86_64-linux", "arm64-linux", "ventuno-q"]
+  },
+  "mcp": {
+    "protocolVersion": "2025-11-05",
+    "transport": "streamable-http",
+    "endpoint": "/api/mcp",
+    "toolNamespace": "vision",
+    "recommendedCouncilBots": ["Heimdal"]
+  },
+  "sovereignty": {
+    "enclaveCompatible": true,
+    "networkPolicy": "airgap",
+    "egressAllowlist": [],
+    "vaultMounts": []
+  },
+  "dppContracts": {
+    "consumes": ["gs1.digital-link.v1", "whattio.carrier-mapping.v1"],
+    "emits": ["cirpass2.dpp.v2+jsonld", "whattio.dpp.v2+jsonld"]
+  }
+}

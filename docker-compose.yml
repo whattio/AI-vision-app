@@ -1,0 +1,26 @@
+services:
+  ai-vision:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/whattio/ai-vision-app:1.1.0
+    container_name: whattio-ai-vision
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      ENABLE_WHATTIO_CORE_PROXY: ${ENABLE_WHATTIO_CORE_PROXY:-false}
+      WHATTIO_CORE_API_URL: ${WHATTIO_CORE_API_URL:-https://whatt.io}
+      WHATTIO_ID_RESOLVER_URL: ${WHATTIO_ID_RESOLVER_URL:-https://id.whatt.io}
+      WHATTIO_EXPLORER_URL: ${WHATTIO_EXPLORER_URL:-https://explorer.whattio.com}
+      ASGAARD_AEGIS_DOMAIN: ${ASGAARD_AEGIS_DOMAIN:-aegis-vault.eu}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
