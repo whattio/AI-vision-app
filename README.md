@@ -7,6 +7,7 @@
 [![Commercial License](https://img.shields.io/badge/Commercial_License-Available-gold.svg)](./COMMERCIAL-LICENSE.md)
 [![MCP Ready](https://img.shields.io/badge/MCP-JSON--RPC_Ready-00c853.svg)](#model-context-protocol-mcp)
 [![Read the White Paper](https://img.shields.io/badge/White_Paper-Read_Full_Architecture-00b8d4.svg)](./docs/WHITEPAPER.md)
+[![Product Microsite](https://img.shields.io/badge/Product_Microsite-aivision.whattio.me-84cc16.svg)](https://aivision.whattio.me/)
 [![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-whattio.app-7c4dff.svg)](https://whattio.app)
 
 ![AI Vision Open App — 5 Physical Carriers, One Authoritative Digital Product Passport](./docs/images/hero-5-sensors.jpg)
@@ -81,6 +82,16 @@ Just as importantly, both the **EU Ecodesign for Sustainable Products Regulation
 | :---: | :---: |
 | ![Multimodal Visual AI 3D Shape Recognition](./docs/images/visual-ai-scan.jpg) | ![Macro Industrial Serial & PCB MAC OCR](./docs/images/macro-ocr.jpg) |
 | *When every sticker is gone, photograph the bare product to match against Data Lake models.* | *Read permanent laser-etched chassis serials & PCB MACs to resolve Unit-Level DPP twins.* |
+
+### Two Paths to One Passport: Born Digital & Looking Back in History
+
+Circularity requires covering **both** brand-new hardware and the billions of existing products already in homes, warehouses, repair shops, and recycling centers:
+
+- **Path A — Born Digital (`whatt.io Core`, Greenfield):** Products manufactured with Digital Product Passports from Day 1 receive canonical **GS1 Digital Link** identifiers (`EN 18219:2026` / `EN 18220:2026`), structured **CIRPASS-2** payloads, and optional cryptographic NFC/URL carrier binding under **granted patent US 11,989,613 B1**.
+- **Path B — Looking Back in History (`whatt.io AI Vision`, Brownfield):** Legacy products without a DPP QR code are captured using the **5-Sensor Physical Carrier Lens** (QR, EAN/GTIN, ASIN, Engraved Serial OCR, and Visual AI Shape Recognition), resolved via the **Open Federated Data Lake**, and linked directly to authoritative Digital Product Passports.
+- **Open Standards Interoperability (`ISO 20435:2026` & `CIRPASS-2`):** When a recycler or ecosystem needs label-free recovery years after stickers wear off, AI Vision's visual reader outputs align cleanly with **ISO 20435:2026 Clause 6.4** (`physicalAssetIdentifiers`) — deriving a `SHA-256` **Deterministic ID (DID)** and 12-character Base58 **Universal Serial Number (USN)** from engraved Manufacturer + Model + Serial identifiers, alongside open vs. encrypted data separation and binary Merkle integrity verification.
+
+> **Explore the interactive AI Vision microsite** (with live WebCrypto Deterministic ID, real `AES-256-GCM` encryption, and binary Merkle tree demos): visit **[aivision.whattio.me](https://aivision.whattio.me/)** (or inspect the ecosystem at **[discover.whattio.com](https://discover.whattio.com/)**).
 
 ### Open Federated Data Lake (Zero Vendor Lock-In)
 
@@ -190,6 +201,7 @@ Learn more at **[asgaard.whattio.me](https://asgaard.whattio.me)** · Try free h
 
 ## Documentation & Architecture Index
 
+- **[aivision.whattio.me](https://aivision.whattio.me/)** — Live interactive **whatt.io AI Vision** product microsite (*Looking Back in History*), featuring motion showcase videos, architecture diagrams, and a live WebCrypto standards lab.
 - **[docs/WHITEPAPER.md](./docs/WHITEPAPER.md)** — Flagship technical white paper: *Beyond the New Sticker — Resolving Digital Product Passports from Existing Physical Data Carriers*.
 - **[docs/SETUP_AND_DATALAKE_GUIDE.md](./docs/SETUP_AND_DATALAKE_GUIDE.md)** — Complete walkthrough to rebuild from source, add your AI API key (server or BYOK), and deploy your own PostgreSQL / Neon Data Lake.
 - **[docs/OPEN_SOURCE_DATALAKE_STRATEGY.md](./docs/OPEN_SOURCE_DATALAKE_STRATEGY.md)** — The 4-pillar decentralized carrier mapping architecture.

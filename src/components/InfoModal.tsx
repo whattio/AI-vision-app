@@ -316,7 +316,7 @@ export default function InfoModal({ isOpen, onClose, defaultTab = 'mapping' }: I
                       Under <strong className="text-white">Regulation (EU) 2024/1781 (ESPR)</strong> and <strong className="text-white">European Harmonized Standards</strong> (CEN/CENELEC framework for DPP data carriers), access to Digital Product Passport data must be <span className="text-[#00ff9d] underline decoration-[#00ff9d]/50">open, free of charge, interoperable, and non-discriminatory</span>.
                     </p>
                     <p className="font-rajdhani text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
-                      Making this carrier-to-DPP resolver <strong className="text-[#00ff9d]">100% free and GNU AGPLv3 open-source</strong> guarantees that public circularity data will <strong className="text-white">NEVER be subjected to vendor lock-in</strong>, corporate tollbooths, or proprietary hardware barriers.
+                      Making this carrier-to-DPP resolver <strong className="text-[#00ff9d]">100% free and GNU AGPLv3 open-source</strong> helps ensure that public circularity data is <strong className="text-white">never subjected to vendor lock-in</strong>, corporate tollbooths, or proprietary hardware barriers.
                     </p>
                   </div>
                 </div>
@@ -371,7 +371,7 @@ export default function InfoModal({ isOpen, onClose, defaultTab = 'mapping' }: I
                       <span>4. Independent Recyclers & Repairers</span>
                     </div>
                     <p className="text-gray-300 leading-relaxed">
-                      Small repair shops and municipal e-waste recyclers operate on tight margins and cannot purchase 50 different proprietary scanner systems or paid licenses for each brand. A 100% free web app accessible from any smartphone camera democratizes circularity compliance and guarantees non-discriminatory access across the value chain.
+                      Small repair shops and municipal e-waste recyclers operate on tight margins and cannot purchase 50 different proprietary scanner systems or paid licenses for each brand. A 100% free web app accessible from any smartphone camera democratizes circularity compliance and supports non-discriminatory access across the value chain.
                     </p>
                   </div>
 

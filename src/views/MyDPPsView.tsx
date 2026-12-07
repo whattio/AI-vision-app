@@ -63,8 +63,7 @@ export default function MyDPPsView() {
     e.target.value = '';
   };
 
-  // Temporarily removed: Magic Mirror beam/add handler (previously hardcoded to Vellinge mirror.whattio.me;
-  // will be re-enabled once multi-mirror selection is added).
+  // Optional display-beam handler removed pending multi-endpoint configuration support.
 
   const nextCard = () => {
     if (currentIndex < tabItems.length - 1) setCurrentIndex(prev => prev + 1);

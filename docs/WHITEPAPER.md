@@ -8,7 +8,7 @@
 | **Reference Implementation** | **`whattio/AI-vision-app`** (*My Product Passports — Sovereign Carrier Lens*, v1.1.0) |
 | **Free Hosted Apps** | [whattio.app](https://whattio.app) |
 | **License** | **GNU AGPLv3** + Dual Commercial License ([LICENSE](../LICENSE) · [COMMERCIAL-LICENSE.md](../COMMERCIAL-LICENSE.md)) |
-| **Regulatory Context** | Regulation (EU) 2024/1781 (ESPR), CEN/CENELEC/ETSI DPP Data Carrier Framework, GS1 Digital Link |
+| **Regulatory Context** | Regulation (EU) 2024/1781 (ESPR), CEN-CLC/JTC 24 (EN 18219:2026 & EN 18220:2026), ISO 20435:2026, CIRPASS-2, GS1 Digital Link |
 
 ![Beyond the New Sticker — Multi-Carrier DPP Resolution](./images/hero-5-sensors.jpg)
 
@@ -311,6 +311,25 @@ CREATE INDEX IF NOT EXISTS idx_asset_mappings_type_raw
 CREATE INDEX IF NOT EXISTS idx_asset_mappings_raw_trgm
     ON asset_mappings USING GIN (raw_identifier gin_trgm_ops);
 ```
+
+---
+
+## 5A. Complementary Paths: `whatt.io Core` (US 11,989,613 B1) & Open Standards Interoperability
+
+Full circularity spans two distinct asset populations that must resolve into the same verifiable Digital Product Passport ecosystem:
+
+1. **Born-Digital Assets (`whatt.io Core`, Greenfield):** Products equipped at manufacturing with canonical **GS1 Digital Link** identifiers (`EN 18219:2026` & `EN 18220:2026`), structured **CIRPASS-2** payloads, and optional cryptographic NFC/URL carrier binding protected under granted patent **US 11,989,613 B1**.
+2. **Legacy Assets Already in the Wild (`whatt.io AI Vision`, Brownfield):** Billions of physical products already deployed across homes, factories, ITAD centers, and recycling facilities that carry only a retail EAN/GTIN barcode, ASIN, laser-etched serial number, or recognizable physical shape. AI Vision's 5-sensor lens resolves these existing identifiers via the **Open Federated Data Lake** without waiting for factory relabeling.
+
+### Optional Interoperability with ISO 20435:2026
+
+For ecosystems adopting **ISO 20435:2026** (*Framework for representing physical assets using tokens*, ISO/TC 307 WG 8 / ISO/IEC JTC 5), AI Vision's visual capture pipeline naturally aligns with three foundational open-standards patterns:
+
+- **Visual PAI Extraction & Deterministic Identity (Clauses 6.3–6.4):** When Manufacturer, Model/Part Number, and Serial Number are read visually via OCR, hashing the canonical Physical Asset Identifiers with `SHA-256` yields a 256-bit **Deterministic ID (DID)** (a raw SHA-256 digest, distinct from W3C `did:` URIs) and a 12-character Base58 **Universal Serial Number (USN)** (`XXXX-XXXX-XXXX`, shifting one character right on collision). Even if external labels are destroyed a decade later at a recycling plant, reading the engraved nameplate recovers the exact identifier.
+- **Public vs. Access-Controlled Data Separation (Clause 12 / CIRPASS-2):** Open public circularity data (LCA carbon, repair guides, public Substances of Concern / Critical Raw Materials declarations) remains freely accessible over open HTTPS, while commercially sensitive fields (proprietary BOMs, supplier pricing) remain encrypted per object using standard authenticated encryption (`AES-256-GCM`) under role-based access control.
+- **Binary Merkle Integrity Verification:** Hashing public and encrypted data objects into a standard domain-separated binary Merkle tree (`SHA-256(0x00 || leaf)` for leaves, `SHA-256(0x01 || left || right)` for internal nodes) produces a single compact 32-byte `roothash` that proves end-to-end integrity without exposing confidential payloads.
+
+*An interactive, client-side WebCrypto lab demonstrating these open mechanisms is live at **[aivision.whattio.me/#standards-lab](https://aivision.whattio.me/#standards-lab)**.*
 
 ---
 
