@@ -9,6 +9,8 @@
 [![Read the White Paper](https://img.shields.io/badge/White_Paper-Read_Full_Architecture-00b8d4.svg)](./docs/WHITEPAPER.md)
 [![Product Microsite](https://img.shields.io/badge/Product_Microsite-aivision.whattio.me-84cc16.svg)](https://aivision.whattio.me/)
 [![Try Free Hosted](https://img.shields.io/badge/Try_Free_Web_App-whattio.app-7c4dff.svg)](https://whattio.app)
+[![Executive Summary PDF](https://img.shields.io/badge/Executive_Summary-6--Page_PDF-0ea5e9.svg)](./docs/AI_Vision_App_Executive_Summary.pdf)
+[![Research Paper](https://img.shields.io/badge/Research_Paper-WIO--WP--2026--001-10b981.svg)](https://research.whattio.me/papers/beyond-the-new-sticker-ai-vision-dpp)
 
 ![AI Vision Open App — 5 Physical Carriers, One Authoritative Digital Product Passport](./docs/images/hero-5-sensors.jpg)
 
@@ -178,6 +180,15 @@ POST http://localhost:8080/api/mcp
 | `vision_inspect_dpp` | Fetches and inspects structured Digital Product Passport JSON via the SSRF-protected proxy. |
 | `vision_multimodal_analyze` | Runs multimodal AI vision inference to extract laser markings, serials, MACs, and product geometry. |
 | `vision_get_stats` | Reports system operational metrics, carrier counts, and active Data Lake storage mode. |
+
+---
+
+## Executive Summary & Scientific Whitepaper
+
+| Document | Audience | Access |
+| :--- | :--- | :--- |
+| **6-Page A4 Executive Summary (PDF)** | C-Suite, VP Operations, Logistics & Press | [**Download `AI_Vision_App_Executive_Summary.pdf`**](./docs/AI_Vision_App_Executive_Summary.pdf) |
+| **Scientific Whitepaper (`WIO-WP-2026-001`)** | Vision/AI Engineers, PLM Architects & Standards Bodies | [**Read on `research.whattio.me`**](https://research.whattio.me/papers/beyond-the-new-sticker-ai-vision-dpp) · [`docs/WHITEPAPER.md`](./docs/WHITEPAPER.md) |
 
 ---
 
